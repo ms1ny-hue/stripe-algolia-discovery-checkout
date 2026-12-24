@@ -12,6 +12,7 @@ if (
     "Use a dedicated demo_ index, restricted indexing key and CONFIRM_SYNTHETIC_INDEX=yes",
   );
 const client = algoliasearch(ALGOLIA_APP_ID, ALGOLIA_INDEX_KEY);
+client.addAlgoliaAgent("agenticfinancehq_discovery_checkout_exchange_app", "1.0.0");
 const { taskID } = await client.setSettings({
   indexName: ALGOLIA_INDEX,
   indexSettings: {

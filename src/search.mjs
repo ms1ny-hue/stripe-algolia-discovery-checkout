@@ -67,7 +67,8 @@ export function fromEnv(env = process.env) {
   const v = [env.ALGOLIA_APP_ID, env.ALGOLIA_SEARCH_KEY, env.ALGOLIA_INDEX];
   if (v.some(Boolean) && !v.every(Boolean))
     throw new Error("Incomplete Algolia configuration");
-  return v.every(Boolean)
-    ? { client: algoliasearch(v[0], v[1]), indexName: v[2] }
-    : {};
+  if (!v.every(Boolean)) return {};
+  const client = algoliasearch(v[0], v[1]);
+  client.addAlgoliaAgent("agenticfinancehq_discovery_checkout_exchange_app", "1.0.0");
+  return { client, indexName: v[2] };
 }

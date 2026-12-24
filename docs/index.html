@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Interactive synthetic discovery and checkout starter"
+    />
+    <title>Discovery / Checkout Lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">AFHQ <span>BUILD LAB</span></div>
+      <div class="status" id="mode">OFFLINE DEMO · NO MONEY MOVES</div>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">STRIPE × ALGOLIA · INTEGRATION STARTER</div>
+          <h1>Find it. Reserve it.<br /><em>Pay for it.</em></h1>
+          <p>
+            Discover a service or product, narrow the catalog, and see how a
+            server verifies inventory and price before checkout.
+          </p>
+        </div>
+        <div class="flow">
+          <span>01 <b>Discovery</b></span
+          ><i>→</i><span>02 <b>Selection</b></span
+          ><i>→</i><span>03 <b>Checkout</b></span>
+        </div>
+      </section>
+      <section class="panel">
+        <form id="filters">
+          <label class="search"
+            >Search the catalog<input
+              type="search"
+              name="q"
+              placeholder="Try camera, course, London…"
+              autocomplete="off" /></label
+          ><label
+            >Industry<select name="sector">
+              <option value="">All industries</option>
+              <option>Equipment</option>
+              <option>Education</option>
+              <option>Experiences</option>
+              <option>Services</option>
+            </select></label
+          ><label
+            >Location<select name="location">
+              <option value="">All locations</option>
+              <option>New York</option>
+              <option>Austin</option>
+              <option>London</option>
+              <option>Online</option>
+            </select></label
+          ><label
+            >Price limit<select name="max">
+              <option value="50000">Any price</option>
+              <option value="5000">$50</option>
+              <option value="10000">$100</option>
+              <option value="15000">$150</option>
+            </select></label
+          ><label class="check"
+            ><input type="checkbox" name="available" checked />Available
+            only</label
+          ><button type="reset" class="secondary">Reset</button>
+        </form>
+      </section>
+      <div class="results-head">
+        <h2>Discover offers</h2>
+        <p id="counts" aria-live="polite">Loading</p>
+      </div>
+      <div class="layout">
+        <section id="offers" aria-label="Search results"></section>
+        <aside class="cart" aria-label="Order preview">
+          <div class="eyebrow">SELECTION</div>
+          <h2 id="selected-title">Choose an offer</h2>
+          <p id="selected-desc">Your order summary will appear here.</p>
+          <label
+            >Quantity<select id="quantity" disabled>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+            </select></label
+          >
+          <div class="total">
+            <span>Total</span><strong id="total">$0.00</strong>
+          </div>
+          <button id="checkout" disabled>Preview checkout</button>
+          <div id="receipt" role="status"></div>
+          <div class="note">
+            Illustrative offers and availability. Offline checkout is a
+            simulation, not a reservation or payment.
+          </div>
+        </aside>
+      </div>
+      <section class="explain">
+        <h2>What happens behind the screen?</h2>
+        <div>
+          <article>
+            <b>01 / Search</b>
+            <p>
+              The optional Algolia adapter returns matching product IDs. The
+              server rehydrates price and availability from authoritative
+              records.
+            </p>
+          </article>
+          <article>
+            <b>02 / Reserve</b>
+            <p>
+              The sandbox server makes an atomic inventory reservation and
+              prices the order using its own catalog.
+            </p>
+          </article>
+          <article>
+            <b>03 / Confirm</b>
+            <p>
+              Stripe hosts sandbox checkout. A signed webhook, matched to order
+              and expected amount, controls payment state.
+            </p>
+          </article>
+        </div>
+      </section>
+      <footer>
+        Independent educational starter · Synthetic data · Not affiliated with
+        Stripe or Algolia
+      </footer>
+    </main>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

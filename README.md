@@ -6,6 +6,8 @@ An independent, runnable application starter for searchable services, rentals, c
 
 ## Run without accounts
 
+[Open the hosted no-credential demo](https://ms1ny-hue.github.io/stripe-algolia-discovery-checkout/). This static version never contacts Stripe or Algolia.
+
 Requires Node.js 22.13 or newer (built-in SQLite). Clone this repository, then:
 
 ```sh

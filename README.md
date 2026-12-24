@@ -81,3 +81,8 @@ The server creates a session after reserving inventory and sets an idempotency k
 - [Stripe sandbox testing](https://docs.stripe.com/testing)
 
 Built independently by [Agentic Finance HQ](https://agenticfinancehq.com). No affiliation or endorsement by Stripe or Algolia is implied.
+
+## Related implementation guides
+
+- [Make a catalog ready for AI-assisted shopping](https://agenticfinancehq.com/resources/build-notes#agentic-commerce-catalog-checkout)
+- [Reduce product and price lookup requests](https://agenticfinancehq.com/resources/build-notes#reduce-stripe-api-calls-expand-responses-caching)
